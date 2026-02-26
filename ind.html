@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Stack · CSE Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a1424 0%, #1a2a3f 100%);
+      color: #f0f7ff;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVIGATION BAR ===== */
+    .navbar {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 20, 35, 0.95);
+      backdrop-filter: blur(20px) saturate(180%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(0, 230, 255, 0.4);
+      width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      gap: 0.2rem;
+    }
+
+    .nav-item {
+      color: #f0f7ff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: rgba(0, 200, 255, 0.2);
+      border-color: cyan;
+      transform: translateY(-3px);
+    }
+
+    /* MAIN CARD */
+    .resume-card {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: rgba(10, 20, 35, 0.65);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 2px solid rgba(0, 230, 255, 0.25);
+      border-radius: 50px 15px 50px 15px;
+      padding: 2.5rem;
+      animation: aiGlow 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes aiGlow {
+      0% { border-color: rgba(0, 255, 200, 0.3); }
+      50% { border-color: rgba(255, 200, 0, 0.4); }
+      100% { border-color: rgba(0, 255, 255, 0.5); }
+    }
+
+    section {
+      scroll-margin-top: 100px;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .dept-badge {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      color: #7edfff;
+    }
+
+    .section-divider {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      border-left: 6px solid cyan;
+      padding-left: 15px;
+      color: #a0d0ff;
+    }
+
+    .hover-card {
+      background: rgba(20, 35, 55, 0.5);
+      border: 1.5px solid #3f6a8c;
+      border-radius: 30px 10px 30px 10px;
+      padding: 2rem;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hover-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffe484;
+    }
+
+    .skill-item {
+      display: inline-block;
+      background: #10334d;
+      margin: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      border: 1px solid #30d5c8;
+      transition: 0.2s;
+    }
+
+    .skill-item:hover {
+      background: #f5c542;
+      color: #000;
+    }
+
+    .cert-pill {
+      background: #13445a;
+      margin: 0.8rem 0;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      border: 1px solid #62e3ff;
+      transition: 0.25s;
+    }
+
+    .cert-pill:hover {
+      background: #e5b82b;
+      color: #111;
+    }
+
+    .project-block {
+      background: #0e3145;
+      border-radius: 25px;
+      padding: 1.5rem;
+      border-left: 6px solid #f5c542;
+    }
+
+    .lang-pill {
+      display: inline-block;
+      background: #21496e;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      margin: 0.5rem;
+      font-size: 1.1rem;
+      border: 1px solid #56c5e8;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      background: #153e5a;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      border: 1px solid #4ad5ff;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 1rem;
+      border-top: 1px solid #2c6080;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .navbar { padding: 0.8rem 1rem; }
+      .nav-item { font-size: 0.9rem; padding: 0.4rem 0.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="#home" class="nav-item">HOME</a>
+    <a href="#education" class="nav-item">EDUCATION</a>
+    <a href="#skills" class="nav-item">SKILLS</a>
+    <a href="#certifications" class="nav-item">CERTIFICATIONS</a>
+    <a href="#projects" class="nav-item">PROJECTS</a>
+    <a href="#languages" class="nav-item">LANGUAGES</a>
+    <a href="#contact" class="nav-item">CONTACT</a>
+  </nav>
+
+  <div class="resume-card">
+
+    <section id="home">
+      <h1>POONAM A</h1>
+      <div class="dept-badge">
+        Computer Science and Engineering
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-divider">EDUCATION</div>
+      <div class="hover-card">
+        Government College of Engineering, Salem
+        <p>B.E. Computer Science (2022–2026)</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-divider">TECHNICAL SKILLS</div>
+      <div class="hover-card">
+        <div class="skill-item">C</div>
+        <div class="skill-item">C++</div>
+        <div class="skill-item">Java</div>
+        <div class="skill-item">SQL</div>
+        <div class="skill-item">MongoDB</div>
+        <div class="skill-item">ReactJS</div>
+        <div class="skill-item">NodeJS</div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="section-divider">CERTIFICATIONS</div>
+      <div class="hover-card">
+        <div class="cert-pill">C++ Completion – Udemy</div>
+        <div class="cert-pill">Oracle Certified Foundations Associate</div>
+        <div class="cert-pill">Java Beginner – Infosys SpringBoard</div>
+        <div class="cert-pill">Problem Solving (Basic) – HackerRank</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-divider">PROJECTS</div>
+      <div class="hover-card">
+        <div class="project-block">
+          <h3>Fruit Nutrition AI</h3>
+          <p>AI-based system to detect fruits and estimate nutritional values using machine learning and image processing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="section-divider">LANGUAGES</div>
+      <div class="hover-card">
+        <span class="lang-pill">Tamil</span>
+        <span class="lang-pill">English</span>
+        <span class="lang-pill">Hindi</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-divider">CONTACT</div>
+      <div class="hover-card">
+        <div class="contact-row">
+          <div class="contact-item">xyz@gmail.com</div>
+          <div class="contact-item">1234567894</div>
+          <div class="contact-item">Salem, India</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      © 2026 · Computer Science and Engineering · Full Stack Developer
+    </div>
+
+  </div>
+
+</body>
+</html>
